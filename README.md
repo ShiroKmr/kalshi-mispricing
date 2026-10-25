@@ -1,8 +1,8 @@
 # Kalshi Mispricing Project
 
-A quantitative research project focused on identifying potential mispricing in economic prediction markets.
+A research project for comparing **model-estimated probabilities** with **Kalshi market prices** and identifying potential mispricing opportunities.
 
-The project combines **economic news, machine learning forecasts, mathematical probability constraints, and Kalshi market prices** to estimate fair probabilities and identify discrepancies between model predictions and market expectations.
+The project combines economic/news information, machine learning probability estimates, and market data. The final goal is to evaluate whether a trade has positive expected value after accounting for fees, liquidity, and risk.
 
 ## Current Status
 
