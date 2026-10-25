@@ -7,7 +7,7 @@ from src.kalshi.marketStandard import MarketsResponse, Market, EconomicMarket, E
 class KalshiClient:
     # Create the base client to speed up the requests
     def __init__(self):
-        self.httpClient = httpx.Client(base_url=KALSHI_MARKETS_API)
+        self.httpClient = httpx.Client(base_url=KALSHI_MARKETS_API, timeout=10.0)
 
     def getMarkets(self, status: str, seriesTicker: str) -> list[Market]:
         markets = []
@@ -71,3 +71,6 @@ class KalshiClient:
                                                                                       referencePeriod=periodMarket)))
         
         return economicMarkets
+
+    def close(self) -> None:
+        self.httpClient.close()

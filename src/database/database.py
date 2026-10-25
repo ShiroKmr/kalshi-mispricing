@@ -1,12 +1,19 @@
 import sqlite3
 
-def createDatabase():
+def createKalshiData():
     connection = sqlite3.connect("data/kalshi.db")
 
-    with open("src/database/schema.sql", "r") as file:
+    with open("src/database/kalshiSchema.sql", "r") as file:
         schema = file.read()
 
     connection.executescript(schema)
     connection.close()
 
-createDatabase()
+def createNewsData():
+    connection = sqlite3.connect('data/news.db')
+
+    with open("src/database/newsSchema.sql", "r") as file:
+        schema = file.read()
+
+    connection.executescript(schema)
+    connection.close()

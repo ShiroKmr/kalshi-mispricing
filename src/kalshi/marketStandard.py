@@ -2,13 +2,11 @@ from pydantic import BaseModel, ConfigDict
 from enum import Enum
 from pydantic.alias_generators import to_snake
 from decimal import Decimal
-from datetime import datetime, date
+from datetime import datetime
 
 # Expected relevant values of the market
 class Market(BaseModel):
-    model_config = ConfigDict(
-        alias_generator=to_snake
-    )
+    model_config = ConfigDict(alias_generator=to_snake)
 
     ticker: str # Name of the ticker
     eventTicker: str #name of the parent event
